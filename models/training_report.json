@@ -1,0 +1,112 @@
+{
+  "training_rows": 1885,
+  "test_rows": 25,
+  "feature_extractor": "ImageNet-pretrained MobileNetV3-small, frozen",
+  "regression": "ridge regression on frozen image features; alpha selected by 5-fold CV within training split",
+  "classification": "regularized multi-label logistic regression for frequent ingredients",
+  "selected_alpha": {
+    "calories_kcal": 1000.0,
+    "mass_g": 1000.0
+  },
+  "cv_mae": {
+    "calories_kcal": {
+      "1.0": 114.29631309196886,
+      "10.0": 107.62074843809803,
+      "100.0": 93.12075354530258,
+      "1000.0": 86.04135198253138,
+      "10000.0": 93.92991463371416,
+      "100000.0": 127.67587578885752
+    },
+    "mass_g": {
+      "1.0": 74.79606886409759,
+      "10.0": 69.28663544903135,
+      "100.0": 57.902527728010895,
+      "1000.0": 54.58158723195084,
+      "10000.0": 61.799664452746036,
+      "100000.0": 91.7514171324855
+    }
+  },
+  "test_metrics": {
+    "calories_kcal": {
+      "mae": 67.99501673520628,
+      "rmse": 89.71590760927637,
+      "median_absolute_error": 61.368586352911244,
+      "train_median_baseline_mae": 151.63187675999998,
+      "improvement_vs_train_median": 0.5515783475869821
+    },
+    "mass_g": {
+      "mae": 45.3374396589727,
+      "rmse": 61.136345561201054,
+      "median_absolute_error": 30.26200626127138
+    }
+  },
+  "ingredient_classifier": {
+    "classes": [
+      "olive oil",
+      "salt",
+      "garlic",
+      "pepper",
+      "onions",
+      "vinegar",
+      "lemon juice",
+      "arugula",
+      "parsley",
+      "cherry tomatoes",
+      "shallots",
+      "carrot",
+      "broccoli",
+      "spinach (raw)",
+      "mustard",
+      "cucumbers",
+      "chicken",
+      "mixed greens",
+      "thyme",
+      "cheese pizza"
+    ],
+    "train_class_counts": {
+      "olive oil": 901,
+      "salt": 799,
+      "garlic": 548,
+      "pepper": 423,
+      "onions": 395,
+      "vinegar": 387,
+      "lemon juice": 340,
+      "arugula": 289,
+      "parsley": 281,
+      "cherry tomatoes": 272,
+      "shallots": 248,
+      "carrot": 246,
+      "broccoli": 241,
+      "spinach (raw)": 233,
+      "mustard": 193,
+      "cucumbers": 184,
+      "chicken": 176,
+      "mixed greens": 176,
+      "thyme": 166,
+      "cheese pizza": 164
+    },
+    "threshold_selected_by_train_oof_f1": 0.7500000000000002,
+    "train_oof_threshold_scores": {
+      "0.15": 0.48421214568670434,
+      "0.2": 0.518719705833194,
+      "0.25": 0.5475046044652082,
+      "0.30000000000000004": 0.5720448662640207,
+      "0.3500000000000001": 0.5916434540389972,
+      "0.4000000000000001": 0.6092560046865847,
+      "0.45000000000000007": 0.625586592178771,
+      "0.5000000000000001": 0.6393270241850684,
+      "0.5500000000000002": 0.6527820191779149,
+      "0.6000000000000001": 0.663898294256692,
+      "0.6500000000000001": 0.670870790285791,
+      "0.7000000000000002": 0.6741762883694733,
+      "0.7500000000000002": 0.6757795182503326,
+      "0.8000000000000003": 0.6672424623115577,
+      "0.8500000000000002": 0.6527182589698344
+    },
+    "micro_precision": 0.7717391304347826,
+    "micro_recall": 0.6826923076923077,
+    "micro_f1": 0.7244897959183675
+  },
+  "model_path": "models/food_nutrition_model.pt",
+  "limitation": "The local dataset has only 25 official test images, so held-out metrics are noisy. This remains a research baseline rather than a reliable real-world nutrition estimator."
+}

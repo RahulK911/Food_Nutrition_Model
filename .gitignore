@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/
+checkpoints/
+models/*
+!models/food_nutrition_model.pt
+!models/training_report.json
+!models/evaluation_report.json
+*.pth
+*.ckpt

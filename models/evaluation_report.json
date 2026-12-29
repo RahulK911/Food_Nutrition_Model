@@ -1,0 +1,29 @@
+{
+  "evaluation_split": "official test",
+  "test_examples": 25,
+  "calories_kcal": {
+    "mae": 67.99651092,
+    "rmse": 89.7158891975026,
+    "median_absolute_error": 61.319999,
+    "mape_percent": 69.81158655732065,
+    "r2": 0.798853201070474
+  },
+  "mass_g": {
+    "mae": 45.34400000000001,
+    "rmse": 61.13634598174804,
+    "median_absolute_error": 30.30000000000001,
+    "mape_percent": 33.9851203717471,
+    "r2": 0.8281868065512269
+  },
+  "calorie_median_baseline_mae": 151.63187675999998,
+  "ingredients": {
+    "micro_precision": 0.7717391304347826,
+    "micro_recall": 0.6826923076923077,
+    "micro_f1": 0.7244897959183675,
+    "exact_match_accuracy": 0.36,
+    "hamming_accuracy": 0.892
+  },
+  "ingredient_threshold": 0.7500000000000002,
+  "ingredient_classes": 20,
+  "caveat": "Only 25 official test images are locally available; these held-out metrics are highly uncertain and not representative of all cuisines or phone photos."
+}
